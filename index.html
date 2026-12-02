@@ -1,18 +1,30 @@
-<!DOCTYPE html>
-<html lang="zh-CN">
+﻿<!DOCTYPE html>
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>The Book of Answers</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anonymous+Pro:wght@400;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <script src="news-answers-A01-A66.js" defer></script>
   <script src="script.js" defer></script>
 </head>
 <body>
-  <main>
-    <h1>The Book of Answers</h1>
+  <div id="backgroundWords" aria-hidden="true"></div>
+  <header>
     <p id="visit-count"></p>
-    <button id="answer-button" type="button">Give me an answer</button>
-    <p id="answer" aria-live="polite">想好一个问题，然后点击按钮。</p>
+    <p id="countdown">00:18</p>
+  </header>
+  <main>
+    <p id="answer" class="content-width"></p>
   </main>
+  <footer>
+    <a id="news-link" class="content-width" target="_blank" rel="noopener noreferrer">See where this came from &#8599;</a>
+  </footer>
+  <div id="bookCoverStage" aria-hidden="true">
+    <img id="bookCover" src="assets/book-cover.png" alt="The Book of Answers cover">
+  </div>
 </body>
 </html>
