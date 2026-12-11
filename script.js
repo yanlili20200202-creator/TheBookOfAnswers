@@ -2,9 +2,9 @@
 let visitCount = 1;
 
 try {
-  const previousVisits = Number(localStorage.getItem("bookOfAnswersVisits")) || 0;
+  const previousVisits = Number(localStorage.getItem("bookOfAnswersVisits")) || 0; // get saved visit count
   visitCount = previousVisits + 1;
-  localStorage.setItem("bookOfAnswersVisits", visitCount);
+  localStorage.setItem("bookOfAnswersVisits", visitCount); // save this visit
 } catch {
   // The answer can still load when storage is unavailable.
 }
@@ -24,7 +24,7 @@ function randomItem(items) {
 
 function readAnswerHistory() {
   try {
-    const stored = JSON.parse(localStorage.getItem("answerHistory") || "[]");
+    const stored = JSON.parse(localStorage.getItem("answerHistory") || "[]"); // load past answers
     if (!Array.isArray(stored)) return [];
     return stored.filter((entry) => entry &&
       ["id", "answer", "source", "url"].every((key) => typeof entry[key] === "string" && entry[key]) &&
@@ -54,7 +54,7 @@ function collectFragments({ id, answer, source, url }) {
 
 function reconstructAnswer(history) {
   const uniqueNews = [...new Map(history.map((entry) => [entry.id, entry])).values()];
-  const pools = uniqueNews.map(collectFragments).filter((pool) => pool.length);
+  const pools = uniqueNews.map(collectFragments).filter((pool) => pool.length); // get bits from old answers
   if (pools.length < 2) return null;
 
   const count = 2 + Math.floor(Math.random() * (Math.min(4, pools.length) - 1));
@@ -73,7 +73,7 @@ function reconstructAnswer(history) {
       pool.some(({ text }) => !blockedOpening.test(text.split(" ")[0])));
     if (!eligible.length) return null;
     const pool = randomItem(eligible);
-    available.splice(available.indexOf(pool), 1);
+    available.splice(available.indexOf(pool), 1); // use each source once
     const fragment = randomItem(index ? pool : pool.filter(({ text }) => !blockedOpening.test(text.split(" ")[0])));
     const fragmentWords = fragment.text.split(" ");
     const previousWord = words.at(-1);
@@ -82,7 +82,7 @@ function reconstructAnswer(history) {
       words.push(randomItem(connectors.filter((word) => word !== previousWord && word !== firstWord)));
     }
     words.push(...fragmentWords);
-    sources.set(fragment.sourceId, { id: fragment.sourceId, source: fragment.source, url: fragment.url });
+    sources.set(fragment.sourceId, { id: fragment.sourceId, source: fragment.source, url: fragment.url }); // remember where each bit came from
   }
 
   const sentence = words.filter((word, index) => word !== words[index - 1]).join(" ");
@@ -90,18 +90,18 @@ function reconstructAnswer(history) {
 }
 
 const answerHistory = readAnswerHistory();
-const forceReconstruction = new URLSearchParams(window.location.search).get("test") === "reconstructed";
-const originalThreshold = visitCount === 3 ? 0.6 : 0.35;
+const forceReconstruction = new URLSearchParams(window.location.search).get("test") === "reconstructed"; // try a rebuilt answer in test mode
+const originalThreshold = visitCount === 3 ? 0.6 : 0.35; // chance of an original answer
 const shouldReconstruct = forceReconstruction || (visitCount >= 3 && Math.random() >= originalThreshold);
-let currentResult = shouldReconstruct ? reconstructAnswer(answerHistory) : null;
+let currentResult = shouldReconstruct ? reconstructAnswer(answerHistory) : null; // rebuild from old answers
 if (!currentResult) {
   const seenIds = new Set(answerHistory.map(({ id }) => id));
   const unseen = NEWS_ANSWERS.filter(({ id }) => !seenIds.has(id));
-  const { id, answer, source, url } = randomItem(unseen.length ? unseen : NEWS_ANSWERS);
+  const { id, answer, source, url } = randomItem(unseen.length ? unseen : NEWS_ANSWERS); // pick an unseen answer first
   currentResult = { type: "original", answer, sources: [{ id, source, url }] };
   answerHistory.push({ id, answer, source, url });
   try {
-    localStorage.setItem("answerHistory", JSON.stringify(answerHistory));
+    localStorage.setItem("answerHistory", JSON.stringify(answerHistory)); // save answer history
   } catch {
     // Keep displaying the answer if storage is unavailable.
   }
@@ -123,7 +123,7 @@ function renderSource(result) {
   button.setAttribute("aria-expanded", "false");
   button.setAttribute("aria-controls", "sourceList");
 
-  const list = document.createElement("ul");
+  const list = document.createElement("ul"); // list the sources used in the mix
   list.id = "sourceList";
   list.hidden = true;
   for (const { source, url } of result.sources) {
@@ -475,7 +475,7 @@ document.fonts.ready.then(() => {
 function startCountdown() {
   const countdown = document.getElementById("countdown");
   const quickTest = new URLSearchParams(window.location.search).get("testCountdown") === "1";
-  const deadline = performance.now() + (quickTest ? 5000 : 18000);
+  const deadline = performance.now() + (quickTest ? 5000 : 18000); // use 5 seconds for testing
 
   function tick() {
     const remaining = Math.max(0, deadline - performance.now());
@@ -483,7 +483,7 @@ function startCountdown() {
     const display = `00:${String(seconds).padStart(2, "0")}`;
     if (countdown.textContent !== display) countdown.textContent = display;
     if (seconds === 0) {
-      startExitSequence();
+      startExitSequence(); // start the exit at zero
     } else {
       window.setTimeout(tick, Math.ceil(remaining - (seconds - 1) * 1000));
     }
@@ -505,7 +505,7 @@ function scatterAnswerCharacters(answer) {
     if (!character.trim()) continue;
     range.setStart(text, start);
     range.setEnd(text, offset);
-    glyphs.push({ character, rect: range.getBoundingClientRect() });
+    glyphs.push({ character, rect: range.getBoundingClientRect() }); // save where each letter sits
   }
   if (!glyphs.length) return;
 
@@ -537,7 +537,7 @@ function scatterAnswerCharacters(answer) {
     span.style.setProperty("--char-exit-x", `${randomBetween(maxX * 0.35, maxX)}px`);
     span.style.setProperty("--char-exit-y", `-${randomBetween(maxY * 0.35, maxY)}px`);
     span.style.setProperty("--char-exit-rotate", `${randomBetween(-5, 5)}deg`);
-    span.style.setProperty("--char-exit-delay", `${400 + index * stagger + randomBetween(0, 100)}ms`);
+    span.style.setProperty("--char-exit-delay", `${400 + index * stagger + randomBetween(0, 100)}ms`); // let letters drift off one by one
     span.style.setProperty("--char-exit-duration", `${randomBetween(2800, 5000)}ms`);
     return span;
   });
@@ -547,7 +547,7 @@ function scatterAnswerCharacters(answer) {
 function startExitSequence() {
   if (isExiting) return;
   isExiting = true;
-  backgroundLayout.disconnect();
+  backgroundLayout.disconnect(); // stop moving the background blocks
   sourceButton.closest("footer").inert = true;
   document.body.classList.add("answer-session-exiting");
 
@@ -605,7 +605,7 @@ function startExitSequence() {
   // Use each animation's end time, which includes its staggered start delay.
   const revealDelay = Math.max(0, ...animations.map((animation) =>
     animation.effect.getComputedTiming().endTime * 0.60 - (animation.currentTime ?? 0)));
-  window.setTimeout(showBookCover, revealDelay);
+  window.setTimeout(showBookCover, revealDelay); // show the cover while things fade
 
   Promise.allSettled(animations.map((animation) => animation.finished)).then(() => {
     document.body.classList.add("answer-session-ended");

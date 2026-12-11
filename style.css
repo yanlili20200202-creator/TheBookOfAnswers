@@ -7,7 +7,7 @@ body {
   --bottom-space: clamp(2rem, 7vh, 5rem);
   display: grid;
   isolation: isolate;
-  grid-template-rows: 1fr auto 1fr;
+  grid-template-rows: 1fr auto 1fr; /* keep the answer in the middle */
   min-height: 100vh;
   min-height: 100dvh;
   margin: 0;
@@ -32,11 +32,11 @@ header p {
 }
 
 #visit-count {
-  white-space: pre-line;
+  white-space: pre-line; /* keep line breaks in the greeting */
 }
 
 #countdown {
-  white-space: nowrap;
+  white-space: nowrap; /* keep the clock on one line */
 }
 
 .content-width {
@@ -47,7 +47,7 @@ header p {
 #answer {
   margin-block: 0;
   text-align: center;
-  font-size: clamp(1.625rem, 4.5vw, 4rem);
+  font-size: clamp(1.625rem, 4.5vw, 4rem); /* scale the answer with the screen */
   font-weight: 400;
   line-height: 1.2;
 }
@@ -59,7 +59,7 @@ footer {
 }
 
 #news-link {
-  display: grid;
+  display: grid; /* center the source button text */
   place-items: center;
   min-height: 48px;
   padding: 0.625rem 1rem;
@@ -92,7 +92,7 @@ footer {
 #sourceList {
   position: absolute;
   z-index: 1;
-  inset: auto 0 calc(100% + 0.375rem);
+  inset: auto 0 calc(100% + 0.375rem); /* open the list above the button */
   max-height: 28vh;
   overflow: auto;
   margin: 0;
@@ -111,14 +111,14 @@ footer {
 
 @media (min-width: 48rem) {
   .content-width {
-    width: 60%;
+    width: 60%; /* use less width on bigger screens */
   }
 }
 
 #backgroundWords {
   position: fixed;
   inset: 0;
-  z-index: -1;
+  z-index: -1; /* keep the fragments behind the text */
   overflow: hidden;
   pointer-events: none;
   user-select: none;
@@ -204,7 +204,7 @@ footer {
 }
 
 .answer-session-drift {
-  animation: answer-session-drift var(--exit-duration) ease-in-out var(--exit-delay) both;
+  animation: answer-session-drift var(--exit-duration) ease-in-out var(--exit-delay) both; /* drift out and fade */
 }
 
 @keyframes answer-session-drift {
@@ -227,7 +227,7 @@ footer {
 
 #answer.answer-scattering {
   position: relative;
-  color: transparent;
+  color: transparent; /* hide the text while letters drift */
 }
 
 .answer-character-layer {
@@ -328,7 +328,7 @@ footer {
 }
 
 .cover-visible #bookCover {
-  animation: book-cover-float 8s ease-in-out var(--cover-reveal-duration) infinite;
+  animation: book-cover-float 8s ease-in-out var(--cover-reveal-duration) infinite; /* float after the cover fades in */
 }
 
 @keyframes book-cover-reveal {
